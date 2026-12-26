@@ -1,0 +1,60 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Catálogo de Productos - Tienda Online</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="{% static 'productos/css/tienda.css' %}">
+</head>
+<body class="bg-light">
+    <div class="container py-4">
+        <div class="d-flex justify-content-between align-items-center mb-4">
+            <div class="d-flex align-items-center gap-3">
+                <img src="{% static 'productos/images/logo.png' %}" alt="Logo de la tienda" class="logo">
+                <h1 class="h3 mb-0">Catálogo de Productos</h1>
+            </div>
+            <a href="{% url 'dashboard' %}" class="btn btn-outline-secondary">Volver al Dashboard</a>
+        </div>
+
+        <!-- Filtros por categoría -->
+        <div class="mb-4 d-flex flex-wrap gap-2">
+            <a href="{% url 'lista_productos' %}" class="btn btn-sm {% if not categoria_seleccionada %}btn-primary{% else %}btn-outline-primary{% endif %}">
+                Todas
+            </a>
+            {% for cat in categorias %}
+                <a href="?categoria={{ cat.id }}" class="btn btn-sm {% if categoria_seleccionada == cat.id|stringformat:'s' %}btn-primary{% else %}btn-outline-primary{% endif %}">
+                    {{ cat.nombre }}
+                </a>
+            {% endfor %}
+        </div>
+
+        <div class="row g-3">
+            {% for producto in productos %}
+                <div class="col-md-4">
+                    <div class="card h-100 shadow-sm p-3">
+                        <h5 class="card-title mb-1">{{ producto.nombre }}</h5>
+                        <p class="text-muted small mb-2">
+                            Categoría: {{ producto.categoria.nombre|default:"Sin categoría" }}
+                        </p>
+                        {% if producto.descripcion %}
+                            <p class="card-text small">{{ producto.descripcion }}</p>
+                        {% endif %}
+                        <p class="fw-bold mb-2">${{ producto.precio }}</p>
+                        {% if producto.en_oferta %}
+                            <span class="badge bg-success align-self-start">¡En oferta!</span>
+                        {% else %}
+                            <span class="badge bg-secondary align-self-start">Precio normal</span>
+                        {% endif %}
+                    </div>
+                </div>
+            {% empty %}
+                <div class="col-12">
+                    <div class="alert alert-info">No hay productos para mostrar. Agrega categorías y productos desde el Admin.</div>
+                </div>
+            {% endfor %}
+        </div>
+    </div>
+</body>
+</html>

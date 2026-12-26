@@ -1,0 +1,23 @@
+{% load static %}
+
+<!DOCTYPE html>
+<head>
+    <title> Contacto - Tienda Online</title>
+    <link rel="stylesheet" href="{% static 'productos/css/tienda.css' %}">
+</head>
+
+<body>
+    <h1>Contacto con la Tienda</h1>
+
+    {% if enviado %}
+        <div class="oferta">
+            <p> Gracias {{datos_enviados.nombre}}. Recibimos tu mensaje "{{datos_enviados.producto_interes}}" </p>
+        </div>
+    {% endif %}
+
+    <form method="post">
+        {% csrf_token %}
+        {{ form.as_p }}
+        <button type="submit">Enviado</button>
+    </form>
+</body>
